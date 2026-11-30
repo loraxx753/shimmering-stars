@@ -7,5 +7,7 @@ export { default as LearnPage } from './learn'
 export { default as ChartPage } from './chart';
 export { default as ReadingsPage } from './readings';
 export { default as SessionsPage } from './sessions';
+export { default as HoroscopesPage } from './horoscopes';
+export { default as HoroscopeDayPage } from './horoscopes/day';
 export { default as SignInPage } from './signin';
 export { default as SignInCallbackPage } from './signin/callback';

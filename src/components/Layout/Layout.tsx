@@ -19,6 +19,7 @@ interface NavItem {
 const publicNav: NavItem[] = [
   { href: '/signs', label: 'Signs' },
   { href: '/houses', label: 'Houses' },
+  { href: '/horoscopes', label: 'Horoscopes' },
   { href: '/reading', label: 'Reading' },
   { href: '/sessions', label: 'Sessions' },
 ];
@@ -63,6 +64,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       title = 'Saved Readings | Shimmering Stars';
     } else if (path === '/sessions') {
       title = 'Sessions | Shimmering Stars';
+    } else if (path.startsWith('/horoscopes/')) {
+      title = `Horoscope ${path.split('/')[2]} | Shimmering Stars`;
+    } else if (path === '/horoscopes') {
+      title = 'Horoscopes | Shimmering Stars';
     } else if (path === '/signin' || path === '/signin/callback') {
       title = 'Sign in | Shimmering Stars';
     } else if (path === '/') {
@@ -214,6 +219,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           <nav aria-label="Footer" className="flex gap-4 font-semibold">
             <a className="hover:text-primary" href="/signs">Signs</a>
             <a className="hover:text-primary" href="/houses">Houses</a>
+            <a className="hover:text-primary" href="/horoscopes">Horoscopes</a>
             <a className="hover:text-primary" href="/reading">Get your chart</a>
             <a className="hover:text-primary" href="/sessions">Sessions</a>
           </nav>
