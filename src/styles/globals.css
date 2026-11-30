@@ -212,6 +212,53 @@ select option {
     );
   }
 
+  /* Markdown body for dated horoscope editions. */
+  .horoscope-prose {
+    @apply text-base leading-relaxed text-gray-700 sm:text-lg;
+  }
+
+  .horoscope-prose h1,
+  .horoscope-prose h2,
+  .horoscope-prose h3 {
+    @apply moon-heading text-gray-900;
+  }
+
+  .horoscope-prose h1 {
+    @apply text-3xl sm:text-4xl;
+  }
+
+  .horoscope-prose h2 {
+    @apply mt-8 text-2xl first:mt-0 sm:text-3xl;
+  }
+
+  .horoscope-prose h3 {
+    @apply mt-6 text-xl sm:text-2xl;
+  }
+
+  .horoscope-prose p {
+    @apply mt-3;
+  }
+
+  .horoscope-prose ul {
+    @apply mt-3 list-disc space-y-2 pl-5;
+  }
+
+  .horoscope-prose ul ul {
+    @apply mt-2 space-y-1.5;
+  }
+
+  .horoscope-prose li {
+    @apply pl-1;
+  }
+
+  .horoscope-prose strong {
+    @apply font-semibold text-gray-900;
+  }
+
+  .horoscope-prose a {
+    @apply font-semibold text-primary underline-offset-2 hover:underline;
+  }
+
   /* Decorative ribbon divider (the sailor bow motif, abstracted). */
   .moon-ribbon {
     height: 4px;
