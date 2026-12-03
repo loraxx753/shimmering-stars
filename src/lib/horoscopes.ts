@@ -13,14 +13,26 @@ const editionFiles = import.meta.glob('../content/horoscopes/*.md', {
 
 const DATE_IN_PATH = /(\d{4}-\d{2}-\d{2})\.md$/;
 
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+/** Format without Date math so dry-run dates like 2026-12-33 stay readable. */
 const formatLabel = (date: string): string => {
   const [year, month, day] = date.split('-').map(Number);
-  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+  const monthName = MONTH_NAMES[month - 1] ?? `Month ${month}`;
+  return `${monthName} ${day}, ${year}`;
 };
 
 const editions: HoroscopeEdition[] = Object.entries(editionFiles)
