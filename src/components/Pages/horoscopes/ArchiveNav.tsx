@@ -15,7 +15,10 @@ export const ArchiveNav = ({
   links,
 }: ArchiveNavProps) => (
   <section aria-labelledby={titleId} className="mx-auto max-w-4xl px-4">
-    <h2 id={titleId} className="moon-heading mb-4 text-2xl sm:text-3xl">
+    <h2
+      id={titleId}
+      className="mb-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
+    >
       {title}
     </h2>
     {links.length === 0 ? (
