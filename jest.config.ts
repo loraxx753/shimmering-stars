@@ -30,5 +30,5 @@ export default {
     '**/tests/unit.ts?(x)',
     '**/unit.ts?(x)'
   ],
-
+  testPathIgnorePatterns: ['/node_modules/', '/e2e/'],
 }

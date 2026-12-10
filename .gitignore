@@ -29,5 +29,11 @@ dist-ssr
 storybook-static
 src/components/CstWip
 
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
 auth.json
 config/auth.local.yaml
