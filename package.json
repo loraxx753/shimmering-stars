@@ -26,7 +26,8 @@
     "test": "jest --coverage=false --watchAll=false",
     "test:houses": "jest --coverage=false --watchAll=false src/lib/services/housePlacement.test.ts",
     "test:unit": "jest --coverage=false --watchAll=false",
-    "test:dev": "jest --coverage --watch"
+    "test:dev": "jest --coverage --watch",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@apollo/client": "^3.11.1",
@@ -107,6 +108,7 @@
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@chromatic-com/storybook": "^2.0.2",
+    "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "8.6.18",
     "@storybook/addon-essentials": "8.6.18",
     "@storybook/addon-interactions": "8.6.18",
