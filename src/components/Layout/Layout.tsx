@@ -65,7 +65,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     } else if (path === '/sessions') {
       title = 'Sessions | Shimmering Stars';
     } else if (path.startsWith('/horoscopes/')) {
-      title = `Horoscope ${path.split('/')[2]} | Shimmering Stars`;
+      const segments = path.split('/').filter(Boolean);
+      if (segments.length === 3) {
+        title = `Horoscopes ${segments[1]}-${segments[2]} | Shimmering Stars`;
+      } else if (segments.length === 2 && /^\d{4}$/.test(segments[1])) {
+        title = `Horoscopes ${segments[1]} | Shimmering Stars`;
+      } else {
+        title = `Horoscope ${segments[1]} | Shimmering Stars`;
+      }
     } else if (path === '/horoscopes') {
       title = 'Horoscopes | Shimmering Stars';
     } else if (path === '/signin' || path === '/signin/callback') {

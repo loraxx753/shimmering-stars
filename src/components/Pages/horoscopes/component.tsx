@@ -1,11 +1,19 @@
 import { usePageBackground, pageBackgrounds } from '@/lib/hooks/usePageBackground';
-import { listHoroscopeEditions } from '@/lib/horoscopes';
+import {
+  getLatestHoroscopeEdition,
+  listHoroscopeEditions,
+  listHoroscopeYears,
+} from '@/lib/horoscopes';
 import { PageComponentType } from '@/lib/types';
 import { ArrowRight, Sparkle } from 'lucide-react';
+import { ArchiveNav } from './ArchiveNav';
+import { yearArchiveLinks } from './archiveLinks';
 
 const HoroscopesPage: PageComponentType = () => {
   usePageBackground(pageBackgrounds.cosmic);
-  const editions = listHoroscopeEditions();
+  const latest = getLatestHoroscopeEdition();
+  const hasArchive = listHoroscopeEditions().length > 1;
+  const years = listHoroscopeYears();
 
   return (
     <div className="pb-12">
@@ -24,48 +32,53 @@ const HoroscopesPage: PageComponentType = () => {
           Horoscopes
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl">
-          Daily transit readings, published about once a week. Open a date for
-          the full sky notes.
+          Daily transit readings, published about once a week. Open the latest
+          edition, or browse earlier days by year and month.
         </p>
       </section>
 
       <section
-        aria-labelledby="horoscope-editions-title"
+        aria-labelledby="horoscope-latest-title"
         className="mx-auto max-w-4xl px-4"
       >
-        <h2 id="horoscope-editions-title" className="sr-only">
-          Horoscope editions
+        <h2 id="horoscope-latest-title" className="sr-only">
+          Latest edition
         </h2>
-        {editions.length === 0 ? (
+        {latest ? (
+          <a
+            href={latest.path}
+            className="moon-panel flex items-center justify-between gap-4 p-5 transition-transform hover:-translate-y-0.5 sm:p-6"
+          >
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                Latest · {latest.date}
+              </p>
+              <p className="moon-heading mt-1 text-2xl sm:text-3xl">
+                {latest.label}
+              </p>
+            </div>
+            <ArrowRight
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-primary"
+            />
+          </a>
+        ) : (
           <div className="moon-panel p-6 sm:p-8">
             <p className="text-gray-600">No editions yet — check back soon.</p>
           </div>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {editions.map((edition) => (
-              <li key={edition.date}>
-                <a
-                  href={edition.path}
-                  className="moon-panel flex items-center justify-between gap-4 p-5 transition-transform hover:-translate-y-0.5 sm:p-6"
-                >
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
-                      {edition.date}
-                    </p>
-                    <p className="moon-heading mt-1 text-2xl sm:text-3xl">
-                      {edition.label}
-                    </p>
-                  </div>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="h-5 w-5 shrink-0 text-primary"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
         )}
       </section>
+
+      {hasArchive ? (
+        <div id="horoscope-archive" className="mt-10">
+          <ArchiveNav
+            title="Archive"
+            titleId="horoscope-archive-title"
+            emptyMessage="No earlier editions yet."
+            links={yearArchiveLinks(years)}
+          />
+        </div>
+      ) : null}
     </div>
   );
 };

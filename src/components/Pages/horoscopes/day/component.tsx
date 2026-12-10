@@ -1,17 +1,30 @@
-import { useParams } from 'react-router-dom';
 import { Button } from '@/components/ThirdParty/ShadCn/Button';
 import { usePageBackground, pageBackgrounds } from '@/lib/hooks/usePageBackground';
-import { getHoroscopeEdition } from '@/lib/horoscopes';
-import { markdownToHtml } from '@/lib/markdown';
+import {
+  formatHoroscopeMonthLabel,
+  getHoroscopeEdition,
+} from '@/lib/horoscopes';
 import { PageComponentType } from '@/lib/types';
 import { ArrowLeft, Sparkle } from 'lucide-react';
+import { useParams } from 'react-router-dom';
+import { EditionArticle } from '../EditionArticle';
+import { HoroscopeYearView } from '../year/component';
+
+const YEAR_ONLY = /^\d{4}$/;
+const FULL_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const HoroscopeDayPage: PageComponentType = () => {
   usePageBackground(pageBackgrounds.cosmic);
   const { date } = useParams<{ date: string }>();
-  const edition = getHoroscopeEdition(date);
-  const html = edition ? markdownToHtml(edition.markdown) : '';
 
+  // Same path segment as year archives (`/horoscopes/2026` vs `/horoscopes/2026-12-03`).
+  if (date && YEAR_ONLY.test(date)) {
+    return <HoroscopeYearView year={date} />;
+  }
+
+  const edition = FULL_DATE.test(date ?? '')
+    ? getHoroscopeEdition(date)
+    : undefined;
 
   if (!edition) {
     return (
@@ -31,7 +44,7 @@ const HoroscopeDayPage: PageComponentType = () => {
           <Button variant="moon" size="lg" asChild className="mt-6">
             <a href="/horoscopes">
               <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-              All horoscopes
+              Latest horoscope
             </a>
           </Button>
         </div>
@@ -55,27 +68,28 @@ const HoroscopeDayPage: PageComponentType = () => {
         >
           {edition.label}
         </h1>
-        <div className="mt-6">
-          <Button variant="outline" asChild className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white">
-            <a href="/horoscopes">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Button
+            variant="outline"
+            asChild
+            className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+          >
+            <a href={`/horoscopes/${edition.year}/${edition.month}`}>
               <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-              All horoscopes
+              {formatHoroscopeMonthLabel(edition.year, edition.month)}
             </a>
+          </Button>
+          <Button
+            variant="outline"
+            asChild
+            className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+          >
+            <a href="/horoscopes">Latest</a>
           </Button>
         </div>
       </section>
 
-      <section
-        aria-label={`Horoscope for ${edition.label}`}
-        className="mx-auto max-w-3xl px-4"
-      >
-        <article className="moon-panel p-6 sm:p-10">
-          <div
-            className="horoscope-prose"
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        </article>
-      </section>
+      <EditionArticle edition={edition} />
     </div>
   );
 };
