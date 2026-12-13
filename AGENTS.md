@@ -10,10 +10,23 @@ Scope: this file applies to all work under astrology/shimmering-stars/.
 ## Fast Start
 - Install: `npm install`
 - Dev: `npm run dev`
-- Tests: `npm run test`, `npm run test:houses`
 - Lint: `npm run lint`
 - Build: `npm run build`
-- Storybook: `npm run storybook`
+- Unit tests: `npm run test`, `npm run test:houses`
+- E2E: `npm run test:e2e` (Playwright; `npx playwright install chromium` if browsers are missing)
+- Storybook: `npm run storybook` / `npm run build:storybook`
+- Day-2 handoff: [`docs/day-2-runbook.md`](docs/day-2-runbook.md)
+
+## Verify before PR
+Run the same gates CI runs locally and fix failures here:
+
+1. `npm run lint`
+2. `npx tsc --noEmit -p .`
+3. `npm run build`
+4. `npm run test:e2e`
+5. `npm run build:storybook`
+
+UI copy or layout changes also get a quick visual pass on the changed pages. Do not treat lint+build alone as enough.
 
 ## Architecture Notes
 - Frontend depends on GraphQL contract from `astro-server`.
@@ -41,6 +54,7 @@ Scope: this file applies to all work under astrology/shimmering-stars/.
 ## Reference Docs
 - Overview: [README.md](README.md)
 - Deployment: [DEPLOYMENT.md](DEPLOYMENT.md)
+- Day-2 runbook: [docs/day-2-runbook.md](docs/day-2-runbook.md)
 - OAuth human setup: [docs/oauth-setup.md](docs/oauth-setup.md) (console/env steps live with `astro-server`)
 - Sentry (UI errors): [docs/sentry-setup.md](docs/sentry-setup.md)
 - PostHog (page views): [docs/posthog-setup.md](docs/posthog-setup.md)
@@ -51,3 +65,4 @@ Scope: this file applies to all work under astrology/shimmering-stars/.
 - Keep modifications focused and avoid broad UI refactors unless requested.
 - Prefer links to existing docs over duplicated instructions.
 - When a feature ships, transition its SS ticket to Done and leave a short comment of what landed. Housekeeping stays on its own tickets.
+- On **do horoscopes** (new Drive editions → markdown → local edit → push), follow [.cursor/skills/do-horoscopes](.cursor/skills/do-horoscopes/SKILL.md).
