@@ -25,7 +25,9 @@ export function useReverseGeocode(lat?: number, long?: number) {
     if (typeof lat === 'number' && typeof long === 'number') {
       fetchLocation({ variables: { latitude: lat, longitude: long } });
     }
-  }, [lat, long]); // Remove fetchLocation from deps to avoid infinite loop
+    // fetchLocation identity changes every render from useLazyQuery; lat/long are the real deps.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lat, long]);
 
   useEffect(() => {
     if (data && data.locationFromLatLong) {
