@@ -14,6 +14,7 @@ below.
 | Sentry | [`docs/sentry-setup.md`](sentry-setup.md) |
 | PostHog | [`docs/posthog-setup.md`](posthog-setup.md) |
 | Field reference | [`data/astrology-db/docs/field_reference.md`](../data/astrology-db/docs/field_reference.md) |
+| Acceptance language (Gherkin) | [`features/`](../features/) (shared lock; not a Cucumber runner yet) |
 | GraphQL backend | `astro-server` (paired under the same `SS` tickets) |
 
 ## Ticket → ship → Done
