@@ -6,9 +6,7 @@ module.exports = {
   parser: '@typescript-eslint/parser',
   plugins: ['react-refresh'],
   rules: {
-    'react-refresh/only-export-components': [
-      'warn',
-      { allowConstantExport: true },
-    ],
+    // Shadcn / hooks / stories regularly export helpers beside components.
+    'react-refresh/only-export-components': 'off',
   },
 }
