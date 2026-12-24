@@ -1,70 +1,53 @@
-import React, { useState } from 'react';
-import { useForm, FormProvider } from 'react-hook-form';
-import BirthLocationSection from '@/components/Organisms/BirthLocation';
-import useCelestialPositions  from '../../../lib/hooks/useCelestialPositions';
+import { Link } from 'react-router-dom';
+import { usePageBackground, pageBackgrounds } from '@/lib/hooks/usePageBackground';
+import { learnArticles, learnGroups } from '@/lib/learnContent';
+import { markdownToHtml } from '@/lib/markdown';
 import { PageComponentType } from '@/lib/types';
-import type { BirthChartData } from '@/lib/schemas/birthChart';
+
+const indexProse = (markdown: string): string =>
+  markdown.replace(/^#\s+.+\n+/, '');
 
 const LearnPage: PageComponentType = () => {
-  const methods = useForm<BirthChartData>({ mode: 'onChange' });
-  const [submitted, setSubmitted] = useState(false);
-
-  // Fetch planetary positions using the same hook as /reading
-  // const bodies = [
-  //   'Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'
-  //   // Add more as needed
-  // ];
-  const birthDate = methods.watch('birthDate');
-  const birthTime = methods.watch('birthTime');
-  const latitude = methods.watch('birthLocation.latitude');
-  const longitude = methods.watch('birthLocation.longitude');
-  const hasValidCoords = typeof latitude === 'number' && typeof longitude === 'number';
-
-  const { reading: celestialPositions, loading, error } = useCelestialPositions(
-    submitted && birthDate && birthTime && hasValidCoords
-      ? {
-          date: birthDate,
-          time: birthTime,
-          latitude: latitude as number,
-          longitude: longitude as number,
-        }
-      : undefined
-  );
-
-  const handleSubmit = (data: BirthChartData) => {
-    setSubmitted(true);
-    return data;
-  };
+  usePageBackground(pageBackgrounds.zodiac);
+  const index = learnArticles.find((article) => article.slug === 'index');
+  const html = index ? markdownToHtml(indexProse(index.markdown)) : '';
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-4">Learn Astrology: Step-by-Step</h1>
-      <FormProvider {...methods}>
-        <form onSubmit={methods.handleSubmit(handleSubmit)} className="space-y-4 bg-white p-4 rounded shadow">
-          {/* Date & Time Inputs */}
-          <div>
-            <label className="block font-semibold">Date</label>
-            <input type="date" {...methods.register('birthDate')} className="border p-2 rounded w-full" required />
-          </div>
-          <div>
-            <label className="block font-semibold">Time</label>
-            <input type="time" {...methods.register('birthTime')} className="border p-2 rounded w-full" required />
-          </div>
-          {/* Styled Birth Location Section */}
-          <BirthLocationSection />
-          <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">Start Learning</button>
-        </form>
-      </FormProvider>
-      {loading && <div className="mt-6">Loading planetary positions...</div>}
-      {error && <div className="mt-6 text-red-600">Error fetching data.</div>}
-      {celestialPositions && submitted && (
-        <div className="mt-8">
-          {/* Step-by-step walkthrough UI will go here */}
-          <h2 className="text-2xl font-bold mb-4">Step-by-Step Walkthrough</h2>
-          <p className="mb-4">We will walk through the math, geometry, and symbolism for each planet and sign.</p>
-          {/* Placeholder for walkthrough content */}
-        </div>
-      )}
+    <div className="pb-12">
+      <section className="mx-auto max-w-3xl px-4 pb-8 pt-14 text-center sm:pt-20">
+        <p className="text-sm font-bold uppercase tracking-widest text-primary">Static library</p>
+        <h1 className="moon-heading mt-2 text-5xl">Learn the chart</h1>
+        <p className="mt-4 text-lg text-gray-700">
+          Sign, decan, house, and quadrant notes are bundled with the app. A birth chart is still calculated from date, time, and place.
+        </p>
+      </section>
+
+      <section className="mx-auto grid max-w-5xl gap-6 px-4">
+        {learnGroups.map((group) => {
+          const articles = learnArticles.filter((article) => article.group === group);
+          if (articles.length === 0) return null;
+          return (
+            <div key={group} className="moon-panel p-6">
+              <h2 className="text-2xl font-bold text-gray-800">{group}</h2>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {articles.map((article) => (
+                  <li key={article.slug}>
+                    <Link className="font-semibold text-primary hover:underline" to={`/learn/${article.slug}`}>
+                      {article.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+
+        {html && (
+          <article className="moon-panel p-6 sm:p-10">
+            <div className="horoscope-prose" dangerouslySetInnerHTML={{ __html: html }} />
+          </article>
+        )}
+      </section>
     </div>
   );
 };

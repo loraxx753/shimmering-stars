@@ -4,6 +4,7 @@ export { default as Houses } from './houses'
 export { default as Reading } from './reading'
 export { default as Clients } from './clients'
 export { default as LearnPage } from './learn'
+export { default as LearnTopicPage } from './learn/topic'
 export { default as ChartPage } from './chart';
 export { default as ReadingsPage } from './readings';
 export { default as SessionsPage } from './sessions';

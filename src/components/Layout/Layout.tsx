@@ -19,6 +19,7 @@ interface NavItem {
 const publicNav: NavItem[] = [
   { href: '/signs', label: 'Signs' },
   { href: '/houses', label: 'Houses' },
+  { href: '/learn', label: 'Learn' },
   { href: '/horoscopes', label: 'Horoscopes' },
   { href: '/reading', label: 'Reading' },
   { href: '/sessions', label: 'Sessions' },
@@ -58,6 +59,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       title = 'Zodiac Signs | Shimmering Stars';
     } else if (path === '/houses') {
       title = 'Astrological Houses | Shimmering Stars';
+    } else if (path.startsWith('/learn/')) {
+      title = 'Learn | Shimmering Stars';
+    } else if (path === '/learn') {
+      title = 'Learn the chart | Shimmering Stars';
     } else if (path === '/reading') {
       title = 'Birth Chart Reading | Shimmering Stars';
     } else if (path === '/readings') {
